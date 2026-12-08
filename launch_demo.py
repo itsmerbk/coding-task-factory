@@ -1,3 +1,4 @@
+import os
 import json
 import subprocess
 import sys
@@ -17,8 +18,8 @@ from factory.generator import (
 )
 from factory.validator import validate_with_mutation_testing
 
-HOST = "127.0.0.1"
-PORT = 8765
+HOST = os.environ.get("HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", 8765))
 
 def set_macos_clipboard(text: str) -> None:
     try:
@@ -595,7 +596,7 @@ class StudioHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print(f"Coding Task Factory Pro Studio running at http://{HOST}:{PORT}")
-    threading.Thread(target=lambda: (time.sleep(0.7), webbrowser.open(f"http://{HOST}:{PORT}")), daemon=True).start()
+    if not os.environ.get("RENDER") and not os.environ.get("NO_BROWSER"): threading.Thread(target=lambda: (time.sleep(0.7), webbrowser.open(f"http://{HOST}:{PORT}")), daemon=True).start()
     server = ReusableThreadingServer((HOST, PORT), StudioHandler)
     try:
         server.serve_forever()
