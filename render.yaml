@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: coding-task-factory
+    runtime: python
+    plan: free
+    buildCommand: "pip install --upgrade pip"
+    startCommand: "python3 launch_demo.py"
